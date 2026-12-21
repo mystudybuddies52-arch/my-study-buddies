@@ -37,7 +37,7 @@ const supabaseClient = window.supabase.createClient(
 </head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><button class="mobile-menu secondary" onclick="toggleMenu()">☰</button><img src="logo.png" alt="My Study Buddies Logo" style="width:55px;height:55px;object-fit:contain;"><span>MY STUDY BUDDIES</span></div><div class="top-actions"><span class="small muted" id="userLabel">Learning Center</span><button class="light hidden" id="logoutBtn" onclick="logout()">Log out</button></div></header>
-<div id="loginScreen" class="login-wrap"><div class="login"><img src="logo.png" alt="My Study Buddies Logo" style="width:110px;height:110px;object-fit:contain;"><p class="muted small">LEARN WITH HEART, GROW WITH CONFIDENCE</p><h1>Welcome back!</h1><p class="muted">Sign in to your My Study Buddies account.</p><div class="tabs"><button id="teacherTab" class="selected" onclick="setLoginRole('teacher')">Teacher / Admin</button><button id="studentTab" onclick="setLoginRole('student')">Student</button></div><label>Username / Student ID</label><input id="loginUser" placeholder="Enter username"><label>Password / PIN</label><input id="loginPass" type="password" placeholder="Enter password"><button style="width:100%;margin-top:18px" onclick="login()">Sign in</button><div class="notice"><b>Demo teacher account</b><br>Username: <b>teacher</b> &nbsp; Password: <b>studybuds123</b><br><span class="small">Create student accounts from the teacher dashboard.</span></div><p id="loginError" class="small" style="color:#c34d4d"></p></div></div>
+<div id="loginScreen" class="login-wrap"><div class="login"><img src="logo.png" alt="My Study Buddies Logo" style="width:110px;height:110px;object-fit:contain;"><p class="muted small">LEARN WITH HEART, GROW WITH CONFIDENCE</p><h1>Welcome back!</h1><p class="muted">Sign in to your My Study Buddies account.</p><div class="tabs"><button id="teacherTab" class="selected" onclick="setLoginRole('teacher')">Teacher / Admin</button><button id="studentTab" onclick="setLoginRole('student')">Student</button></div><label>Email Address</label><input id="loginUser" type="email" placeholder="Enter your email address"><label>Password / PIN</label><input id="loginPass" type="password" placeholder="Enter password"><button style="width:100%;margin-top:18px" onclick="login()">Sign in</button><p id="loginError" class="small" style="color:#c34d4d"></p></div></div>
 <div id="appLayout" class="layout hidden"><aside id="sidebar"><nav class="nav" id="nav"></nav></aside><main id="main"></main></div>
 </div><div id="toast" class="toast hidden"></div>
 <script>
@@ -48,8 +48,66 @@ function save(){localStorage.setItem(KEY,JSON.stringify(db))}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2400)}
 function setLoginRole(r){role=r;document.getElementById('teacherTab').classList.toggle('selected',r==='teacher');document.getElementById('studentTab').classList.toggle('selected',r==='student');document.getElementById('loginError').textContent=''}
-function login(){let u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value; if(role==='teacher'){if(u==='teacher'&&p==='studybuds123'){current={role:'teacher',name:'Teacher Gab'};showApp()}else document.getElementById('loginError').textContent='Incorrect teacher username or password.'}else{let s=db.students.find(x=>x.username===u&&x.password===p);if(s){current={role:'student',id:s.id,name:s.name};showApp()}else document.getElementById('loginError').textContent='Student account not found. Please ask your teacher for your login details.'}}
-function logout(){current=null;document.getElementById('appLayout').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('logoutBtn').classList.add('hidden');document.getElementById('userLabel').textContent='Learning Center';document.getElementById('loginPass').value='';}
+async function login() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const errorBox = document.getElementById('loginError');
+
+  errorBox.textContent = 'Signing in...';
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: u,
+      password: p
+    });
+
+    if (error) throw error;
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from('Profiles')
+        .select('role, full_name, email')
+        .eq('id', data.user.id)
+        .single();
+
+    if (profileError || !profile) {
+      await supabaseClient.auth.signOut();
+      throw new Error('Profile not found. Please contact your administrator.');
+    }
+
+    const allowed =
+      role === 'teacher'
+        ? ['admin', 'teacher'].includes(profile.role)
+        : profile.role === 'student';
+
+    if (!allowed) {
+      await supabaseClient.auth.signOut();
+      throw new Error('Your account does not have access to this login section.');
+    }
+
+    current = {
+      id: data.user.id,
+      role: profile.role,
+      name: profile.full_name || profile.email
+    };
+
+    errorBox.textContent = '';
+    showApp();
+
+  } catch (error) {
+    errorBox.textContent = error.message;
+  }
+}
+async function logout() {
+  await supabaseClient.auth.signOut();
+
+  current = null;
+  document.getElementById('appLayout').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  document.getElementById('userLabel').textContent = 'Learning Center';
+  document.getElementById('loginPass').value = '';
+}
 function showApp(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appLayout').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');document.getElementById('userLabel').textContent=current.name;buildNav();render()}
 function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
 function buildNav(){let teacher=[['dashboard','▦','Overview'],['students','♙','Students'],['worksheets','▤','Worksheets'],['checking','✓','Check submissions'],['reports','▥','Progress reports']];let student=[['dashboard','▦','My dashboard'],['worksheets','▤','My worksheets'],['submissions','✓','My submissions'],['progress','▥','My progress']];let items=current.role==='teacher'?teacher:student;document.getElementById('nav').innerHTML='<div class="nav-label">'+(current.role==='teacher'?'Teacher workspace':'Student portal')+'</div>'+items.map(([id,ic,n])=>`<button class="${page===id?'active':''}" onclick="go('${id}')"><span>${ic}</span>${n}</button>`).join('')+'<div class="nav-label">ACCOUNT</div><button onclick="logout()">↪ Log out</button>'}
