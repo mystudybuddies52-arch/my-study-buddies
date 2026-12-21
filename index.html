@@ -110,11 +110,33 @@ async function logout() {
 }
 function showApp(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appLayout').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');document.getElementById('userLabel').textContent=current.name;buildNav();render()}
 function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function buildNav(){let teacher=[['dashboard','▦','Overview'],['students','♙','Students'],['worksheets','▤','Worksheets'],['checking','✓','Check submissions'],['reports','▥','Progress reports']];let student=[['dashboard','▦','My dashboard'],['worksheets','▤','My worksheets'],['submissions','✓','My submissions'],['progress','▥','My progress']];let items=current.role==='teacher'?teacher:student;document.getElementById('nav').innerHTML='<div class="nav-label">'+(current.role==='teacher'?'Teacher workspace':'Student portal')+'</div>'+items.map(([id,ic,n])=>`<button class="${page===id?'active':''}" onclick="go('${id}')"><span>${ic}</span>${n}</button>`).join('')+'<div class="nav-label">ACCOUNT</div><button onclick="logout()">↪ Log out</button>'}
+function buildNav() {
+  let teacher = [
+    ['dashboard','▦','Overview'],
+    ['students','♙','Students'],
+    ['worksheets','▤','Worksheets'],
+    ['checking','✓','Check submissions'],
+    ['reports','▥','Progress reports']
+  ];
+
+  let student = [
+    ['dashboard','▦','My dashboard'],
+    ['worksheets','▤','My worksheets'],
+    ['submissions','✓','My submissions'],
+    ['progress','▥','My progress']
+  ];
 function go(p){page=p;buildNav();render();document.getElementById('sidebar').classList.remove('open')}
 function head(title,sub,btn=''){return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`}
 function stat(label,n,ico){return `<div class="card stat"><div><div class="muted small">${label}</div><strong>${n}</strong></div><div class="ico">${ico}</div></div>`}
-function render(){if(!current)return;if(current.role==='teacher')renderTeacher();else renderStudent()}
+function render() {
+  if (!current) return;
+
+  if (current.role === 'teacher' || current.role === 'admin') {
+    renderTeacher();
+  } else {
+    renderStudent();
+  }
+}
 function renderTeacher(){let m=document.getElementById('main');let pending=db.submissions.filter(s=>s.status==='Submitted').length,checked=db.submissions.filter(s=>s.status==='Checked').length;
 if(page==='dashboard'){m.innerHTML=head('Good day, Teacher Gab! 👋','Here is what is happening at your learning center.')+`<div class="grid">${stat('Total students',db.students.length,'👩‍🎓')}${stat('Worksheets created',db.worksheets.length,'📄')}${stat('Pending checking',pending,'🕒')}${stat('Checked submissions',checked,'✅')}</div><div class="two section"><div class="card"><h2>Recent submissions</h2>${submissionTable(db.submissions.slice().reverse().slice(0,5))}</div><div class="card"><h2>Quick actions</h2><p class="muted small">Manage your learners and learning activities.</p><button style="width:100%;margin:7px 0" onclick="go('students')">＋ Add a student</button><button class="secondary" style="width:100%;margin:7px 0" onclick="go('worksheets')">＋ Create worksheet</button><button class="secondary" style="width:100%;margin:7px 0" onclick="go('checking')">Review submissions</button></div></div>`}
 else if(page==='students'){m.innerHTML=head('Student management','Create accounts and keep your student list up to date.',`<button onclick="studentForm()">＋ Add student</button>`)+`<div id="studentForm"></div><div class="table-wrap section"><table><thead><tr><th>Student</th><th>Username / ID</th><th>Grade</th><th>Worksheets</th><th>Action</th></tr></thead><tbody>${db.students.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.username)}</td><td>${esc(s.grade||'—')}</td><td>${db.submissions.filter(x=>x.studentId===s.id).length}</td><td><button class="light" onclick="studentDetails('${s.id}')">View</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No students yet. Add your first student.</td></tr>'}</tbody></table></div>`}
