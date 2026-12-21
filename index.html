@@ -125,6 +125,7 @@ function buildNav() {
     ['submissions','✓','My submissions'],
     ['progress','▥','My progress']
   ];
+}
 function go(p){page=p;buildNav();render();document.getElementById('sidebar').classList.remove('open')}
 function head(title,sub,btn=''){return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`}
 function stat(label,n,ico){return `<div class="card stat"><div><div class="muted small">${label}</div><strong>${n}</strong></div><div class="ico">${ico}</div></div>`}
