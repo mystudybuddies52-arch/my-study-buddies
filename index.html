@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Study Buddies Learning Center</title>
+<style>
+:root{--navy:#18324b;--blue:#3978c6;--sky:#eaf3ff;--yellow:#ffd66b;--ink:#233447;--muted:#718096;--line:#e5ebf2;--bg:#f5f8fc;--green:#23845b;--red:#c34d4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#edf2f7;color:var(--ink)}button.light{background:#fff;color:var(--blue);border:1px solid var(--line)}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d9e2ed;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3978c61a}label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}.app{min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy)}.logo{width:38px;height:38px;border-radius:12px;background:var(--yellow);display:grid;place-items:center;font-size:20px}.top-actions{display:flex;align-items:center;gap:10px}.layout{display:grid;grid-template-columns:230px 1fr;max-width:1440px;margin:auto;min-height:calc(100vh - 68px)}aside{padding:25px 16px;border-right:1px solid var(--line);background:#fff}.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;font-weight:800;padding:12px}.nav button{display:flex;width:100%;gap:11px;align-items:center;text-align:left;background:transparent;color:#526174;margin:3px 0;font-weight:600}.nav button.active,.nav button:hover{background:var(--sky);color:var(--blue)}main{padding:30px 4vw 60px;min-width:0}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.page-head h1{margin:0;color:var(--navy);font-size:27px}.page-head p{margin:5px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 12px #18324b08}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{font-size:28px;color:var(--navy);display:block}.stat .ico{width:42px;height:42px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:20px}.section{margin-top:22px}.section h2{font-size:17px;margin:0 0 12px;color:var(--navy)}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px}th{color:#7b8796;background:#fbfcfe;font-size:11px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:750;background:#edf2f7;color:#59697b}.pill.green{background:#e8f7ef;color:var(--green)}.pill.orange{background:#fff4df;color:#a66a00}.pill.blue{background:#eaf3ff;color:var(--blue)}.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{padding:30px;text-align:center;color:var(--muted)}.two{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.form-card{max-width:760px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.question{border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0;background:#fff}.question h3{font-size:14px;margin:0 0 10px}.option{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:400}.option input{width:auto}.login-wrap{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:25px}.login{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 15px 50px #18324b12}.login h1{color:var(--navy);margin:5px 0}.tabs{display:flex;background:#f0f4f8;padding:4px;border-radius:12px;margin:20px 0}.tabs button{flex:1;background:transparent;color:#617083}.tabs button.selected{background:#fff;color:var(--blue);box-shadow:0 1px 5px #0001}.notice{padding:12px 14px;border-radius:11px;background:#fff8e7;color:#795b17;font-size:13px;margin:15px 0}.feedback{padding:12px;border-radius:10px;background:#f0f7ff;margin-top:10px}.progress{height:8px;background:#edf1f5;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:#4b9c78}.student-welcome{background:linear-gradient(110deg,#eaf3ff,#fff7df);border:1px solid #e4edf8;border-radius:18px;padding:23px;margin-bottom:18px}.student-welcome h2{margin:0;color:var(--navy);font-size:23px}.file-note{font-size:12px;color:var(--muted);margin-top:5px}.toast{position:fixed;bottom:20px;right:20px;background:#18324b;color:white;padding:12px 18px;border-radius:12px;z-index:20;box-shadow:0 8px 25px #0002}.mobile-menu{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}aside{display:none}aside.open{display:block;position:fixed;z-index:8;top:68px;bottom:0;width:250px;box-shadow:10px 0 30px #0002}.mobile-menu{display:inline-block}.two{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:22px 15px 45px}.topbar{padding:0 15px}.brand span{font-size:13px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.stat strong{font-size:23px}.page-head{display:block}.page-head .actions{margin-top:12px}.form-row{grid-template-columns:1fr}.login{padding:22px}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+.upload-preview{max-width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.notebook{background:#eaf0f7;border:1px solid #d8e2ed;border-radius:14px;padding:12px}
+.notebook-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.notebook-toolbar input[type=color]{width:42px;height:38px;padding:3px}
+.notebook-toolbar input[type=range]{width:110px;padding:0}
+.page-stage{position:relative;width:100%;max-width:900px;margin:0 auto;background:white;box-shadow:0 3px 14px #18324b20;touch-action:none}
+.page-stage img,.page-stage canvas{display:block;width:100%;height:auto}
+.page-stage canvas{position:absolute;inset:0}
+.page-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
+.submission-page{width:100%;max-width:760px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.hint{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><button class="mobile-menu secondary" onclick="toggleMenu()">☰</button><div class="logo">📚</div><span>MY STUDY BUDDIES</span></div><div class="top-actions"><span class="small muted" id="userLabel">Learning Center</span><button class="light hidden" id="logoutBtn" onclick="logout()">Log out</button></div></header>
+<div id="loginScreen" class="login-wrap"><div class="login"><div class="logo">📚</div><p class="muted small">LEARN WITH HEART, GROW WITH CONFIDENCE</p><h1>Welcome back!</h1><p class="muted">Sign in to your My Study Buddies account.</p><div class="tabs"><button id="teacherTab" class="selected" onclick="setLoginRole('teacher')">Teacher / Admin</button><button id="studentTab" onclick="setLoginRole('student')">Student</button></div><label>Username / Student ID</label><input id="loginUser" placeholder="Enter username"><label>Password / PIN</label><input id="loginPass" type="password" placeholder="Enter password"><button style="width:100%;margin-top:18px" onclick="login()">Sign in</button><div class="notice"><b>Demo teacher account</b><br>Username: <b>teacher</b> &nbsp; Password: <b>studybuds123</b><br><span class="small">Create student accounts from the teacher dashboard.</span></div><p id="loginError" class="small" style="color:#c34d4d"></p></div></div>
+<div id="appLayout" class="layout hidden"><aside id="sidebar"><nav class="nav" id="nav"></nav></aside><main id="main"></main></div>
+</div><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='msb_demo_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{students:[],worksheets:[],submissions:[]};
+let current=null,role='teacher',page='dashboard',activeWorksheet=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2400)}
+function setLoginRole(r){role=r;document.getElementById('teacherTab').classList.toggle('selected',r==='teacher');document.getElementById('studentTab').classList.toggle('selected',r==='student');document.getElementById('loginError').textContent=''}
+function login(){let u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value; if(role==='teacher'){if(u==='teacher'&&p==='studybuds123'){current={role:'teacher',name:'Teacher Gab'};showApp()}else document.getElementById('loginError').textContent='Incorrect teacher username or password.'}else{let s=db.students.find(x=>x.username===u&&x.password===p);if(s){current={role:'student',id:s.id,name:s.name};showApp()}else document.getElementById('loginError').textContent='Student account not found. Please ask your teacher for your login details.'}}
+function logout(){current=null;document.getElementById('appLayout').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('logoutBtn').classList.add('hidden');document.getElementById('userLabel').textContent='Learning Center';document.getElementById('loginPass').value='';}
+function showApp(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appLayout').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');document.getElementById('userLabel').textContent=current.name;buildNav();render()}
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+function buildNav(){let teacher=[['dashboard','▦','Overview'],['students','♙','Students'],['worksheets','▤','Worksheets'],['checking','✓','Check submissions'],['reports','▥','Progress reports']];let student=[['dashboard','▦','My dashboard'],['worksheets','▤','My worksheets'],['submissions','✓','My submissions'],['progress','▥','My progress']];let items=current.role==='teacher'?teacher:student;document.getElementById('nav').innerHTML='<div class="nav-label">'+(current.role==='teacher'?'Teacher workspace':'Student portal')+'</div>'+items.map(([id,ic,n])=>`<button class="${page===id?'active':''}" onclick="go('${id}')"><span>${ic}</span>${n}</button>`).join('')+'<div class="nav-label">ACCOUNT</div><button onclick="logout()">↪ Log out</button>'}
+function go(p){page=p;buildNav();render();document.getElementById('sidebar').classList.remove('open')}
+function head(title,sub,btn=''){return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`}
+function stat(label,n,ico){return `<div class="card stat"><div><div class="muted small">${label}</div><strong>${n}</strong></div><div class="ico">${ico}</div></div>`}
+function render(){if(!current)return;if(current.role==='teacher')renderTeacher();else renderStudent()}
+function renderTeacher(){let m=document.getElementById('main');let pending=db.submissions.filter(s=>s.status==='Submitted').length,checked=db.submissions.filter(s=>s.status==='Checked').length;
+if(page==='dashboard'){m.innerHTML=head('Good day, Teacher Gab! 👋','Here is what is happening at your learning center.')+`<div class="grid">${stat('Total students',db.students.length,'👩‍🎓')}${stat('Worksheets created',db.worksheets.length,'📄')}${stat('Pending checking',pending,'🕒')}${stat('Checked submissions',checked,'✅')}</div><div class="two section"><div class="card"><h2>Recent submissions</h2>${submissionTable(db.submissions.slice().reverse().slice(0,5))}</div><div class="card"><h2>Quick actions</h2><p class="muted small">Manage your learners and learning activities.</p><button style="width:100%;margin:7px 0" onclick="go('students')">＋ Add a student</button><button class="secondary" style="width:100%;margin:7px 0" onclick="go('worksheets')">＋ Create worksheet</button><button class="secondary" style="width:100%;margin:7px 0" onclick="go('checking')">Review submissions</button></div></div>`}
+else if(page==='students'){m.innerHTML=head('Student management','Create accounts and keep your student list up to date.',`<button onclick="studentForm()">＋ Add student</button>`)+`<div id="studentForm"></div><div class="table-wrap section"><table><thead><tr><th>Student</th><th>Username / ID</th><th>Grade</th><th>Worksheets</th><th>Action</th></tr></thead><tbody>${db.students.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.username)}</td><td>${esc(s.grade||'—')}</td><td>${db.submissions.filter(x=>x.studentId===s.id).length}</td><td><button class="light" onclick="studentDetails('${s.id}')">View</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No students yet. Add your first student.</td></tr>'}</tbody></table></div>`}
+else if(page==='worksheets'){m.innerHTML=head('Worksheet library','Create online activities and assign them to your students.',`<button onclick="worksheetForm()">＋ Create worksheet</button>`)+`<div id="worksheetForm"></div><div class="section grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${db.worksheets.map(w=>`<div class="card"><span class="pill blue">${esc(w.subject)}</span><h3>${esc(w.title)}</h3><p class="muted small">${w.fileName?'Uploaded worksheet':(w.questions?.length||0)+' questions'} · ${esc(w.grade||'All levels')}</p><p class="small muted">Assigned to: ${w.assigned==='all'?'All students':(db.students.find(s=>s.id===w.assigned)?.name||'Student')}</p><div class="actions"><button class="light" onclick="previewWorksheet('${w.id}')">Preview</button><button class="secondary" onclick="assignWorksheet('${w.id}')">Assign</button></div></div>`).join('')||'<div class="card empty">No worksheets created yet.</div>'}</div>`}
+else if(page==='checking'){let arr=db.submissions.filter(s=>s.status==='Submitted');m.innerHTML=head('Check submissions','Review student answers, assign scores, and leave feedback.')+submissionTable(arr,true)}
+else if(page==='reports'){m.innerHTML=head('Progress reports','Track completion and performance across your learners.')+`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Submitted</th><th>Checked</th><th>Average score</th><th>Progress</th></tr></thead><tbody>${db.students.map(s=>{let a=db.submissions.filter(x=>x.studentId===s.id),c=a.filter(x=>x.status==='Checked'),avg=c.length?Math.round(c.reduce((n,x)=>n+(x.score||0),0)/c.length):0;return `<tr><td><b>${esc(s.name)}</b></td><td>${a.length}</td><td>${c.length}</td><td>${c.length?avg+'%':'—'}</td><td><div class="progress"><span style="width:${avg}%"></span></div></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Add students to start tracking progress.</td></tr>'}</tbody></table></div>`}
+}
+function submissionTable(arr,review=false){return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>${arr.map(s=>`<tr><td>${esc(db.students.find(x=>x.id===s.studentId)?.name||'Student')}</td><td>${esc(db.worksheets.find(x=>x.id===s.worksheetId)?.title||'Worksheet')}</td><td>${new Date(s.date).toLocaleDateString()}</td><td><span class="pill ${s.status==='Checked'?'green':'orange'}">${s.status}</span></td><td><button class="light" onclick="reviewSubmission('${s.id}')">${review?'Check':'View'}</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No submissions to display.</td></tr>'}</tbody></table></div>`}
+function studentForm(){document.getElementById('studentForm').innerHTML=`<div class="card form-card section"><h2>New student account</h2><div class="form-row"><div><label>Full name</label><input id="sn"></div><div><label>Grade / Level</label><input id="sg" placeholder="e.g. Grade 3"></div><div><label>Username / Student ID</label><input id="su"></div><div><label>Temporary password / PIN</label><input id="sp"></div></div><div class="actions" style="margin-top:15px"><button onclick="addStudent()">Create account</button><button class="secondary" onclick="document.getElementById('studentForm').innerHTML=''">Cancel</button></div></div>`}
+function addStudent(){let name=document.getElementById('sn').value.trim(),username=document.getElementById('su').value.trim(),password=document.getElementById('sp').value.trim();if(!name||!username||!password){toast('Please complete name, username, and password.');return}if(db.students.some(s=>s.username===username)){toast('That username is already in use.');return}db.students.push({id:crypto.randomUUID(),name,grade:document.getElementById('sg').value,username,password});save();render();toast('Student account created.')}
+function studentDetails(id){let s=db.students.find(x=>x.id===id);alert(`Student: ${s.name}\\nUsername: ${s.username}\\nTemporary password: ${s.password}\\nGrade: ${s.grade||'—'}\\n\\nShare these login details privately with the student or parent.`)}
+
+function worksheetForm(){
+ document.getElementById('worksheetForm').innerHTML=`<div class="card form-card section">
+ <h2>Upload a worksheet</h2>
+ <label>Worksheet title</label><input id="wt" placeholder="e.g. Fractions practice">
+ <div class="form-row"><div><label>Subject</label><select id="ws"><option>Mathematics</option><option>English</option><option>Science</option><option>Filipino</option><option>MAPEH</option><option>Other</option></select></div>
+ <div><label>Grade / Level</label><input id="wg" placeholder="e.g. Grade 5"></div>
+ <div><label>Assign to</label><select id="wa"><option value="all">All students</option>${db.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
+ <label>Worksheet file (PDF, JPG, or PNG)</label><input id="worksheetFile" type="file" accept="application/pdf,image/jpeg,image/png">
+ <p class="hint">PDFs can contain multiple pages. Upload size is limited to 8 MB in this browser-only demo.</p>
+ <div id="worksheetFileInfo" class="file-note"></div>
+ <div class="actions" style="margin-top:15px"><button onclick="saveUploadedWorksheet()">Save and assign</button><button class="secondary" onclick="document.getElementById('worksheetForm').innerHTML=''">Cancel</button></div></div>`;
+ document.getElementById('worksheetFile').addEventListener('change',e=>{
+   const f=e.target.files[0]; document.getElementById('worksheetFileInfo').textContent=f?`${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`:'';
+ });
+}
+function saveUploadedWorksheet(){
+ const title=document.getElementById('wt').value.trim(),file=document.getElementById('worksheetFile').files[0];
+ if(!title||!file){toast('Enter a title and choose a PDF, JPG, or PNG file.');return}
+ if(!['application/pdf','image/jpeg','image/png'].includes(file.type)){toast('Please choose a PDF, JPG, or PNG file.');return}
+ if(file.size>8*1024*1024){toast('This demo supports files up to 8 MB.');return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const w={id:crypto.randomUUID(),title,subject:document.getElementById('ws').value,grade:document.getElementById('wg').value,assigned:document.getElementById('wa').value,fileName:file.name,fileType:file.type,fileData:reader.result,questions:[]};
+  db.worksheets.push(w);
+  try{save();go('worksheets');toast('Worksheet uploaded and assigned.')}
+  catch(err){db.worksheets.pop();toast('Browser storage is full. Try a smaller worksheet file.')}
+ };
+ reader.readAsDataURL(file);
+}
+function assignWorksheet(id){let w=db.worksheets.find(x=>x.id===id);w.assigned='all';save();toast('Worksheet assigned to all students.');render()}
+function previewWorksheet(id){let w=db.worksheets.find(x=>x.id===id);if(w.fileData){startWorksheet(id);return}alert(`${w.title}\\n${w.subject}\\n\\n`+(w.questions||[]).map((q,i)=>`${i+1}. ${q.text}`).join('\\n'))}
+
+function reviewSubmission(id){
+ let s=db.submissions.find(x=>x.id===id),w=db.worksheets.find(x=>x.id===s.worksheetId),student=db.students.find(x=>x.id===s.studentId);
+ const pages=(s.pages||[]).map((p,i)=>`<div><b>Page ${i+1}</b><img class="submission-page" src="${p}" alt="Student handwritten worksheet page ${i+1}"></div>`).join('');
+ const oldAnswers=(s.answers||[]).length?`<div class="notice">Legacy typed-answer submission</div>`:'';
+ document.getElementById('main').innerHTML=head('Review worksheet',`${esc(student?.name||'Student')} · ${esc(w.title)}`)+
+ `<div class="card form-card"><h2>Student's handwritten work</h2>${pages||oldAnswers||'<p class="muted">No page images were included in this submission.</p>'}
+ ${s.note?`<div class="feedback"><b>Student note:</b> ${esc(s.note)}</div>`:''}
+ <label>Score (%)</label><input id="score" type="number" min="0" max="100" value="${s.score??''}" placeholder="Enter score from 0 to 100">
+ <label>Teacher feedback / corrections</label><textarea id="fb" rows="4" placeholder="Write feedback, corrections, or next steps...">${esc(s.feedback||'')}</textarea>
+ <div class="actions" style="margin-top:15px"><button onclick="saveReview('${id}')">Save and return to student</button><button class="secondary" onclick="go('checking')">Back</button></div></div>`;
+}
+function saveReview(id){let s=db.submissions.find(x=>x.id===id),score=Number(document.getElementById('score').value);if(!Number.isFinite(score)||score<0||score>100){toast('Enter a score between 0 and 100.');return}s.score=score;s.feedback=document.getElementById('fb').value;s.status='Checked';save();go('checking');toast('Feedback and score saved.')}
+function renderStudent(){let m=document.getElementById('main'),mine=db.submissions.filter(s=>s.studentId===current.id),assigned=db.worksheets.filter(w=>w.assigned==='all'||w.assigned===current.id),done=mine.map(s=>s.worksheetId);if(page==='dashboard'){m.innerHTML=`<div class="student-welcome"><p class="muted small">MY STUDY BUDDIES STUDENT PORTAL</p><h2>Hello, ${esc(current.name)}! 👋</h2><p class="muted">Ready to learn something new today?</p></div><div class="grid">${stat('Assigned worksheets',assigned.length,'📄')}${stat('Submitted',mine.length,'📨')}${stat('Checked',mine.filter(s=>s.status==='Checked').length,'✅')}${stat('Average score',mine.filter(s=>s.status==='Checked').length?Math.round(mine.filter(s=>s.status==='Checked').reduce((a,s)=>a+s.score,0)/mine.filter(s=>s.status==='Checked').length)+'%':'—','⭐')}</div><div class="section"><h2>Ready for your next activity?</h2>${worksheetCards(assigned)}</div>`}
+else if(page==='worksheets'){m.innerHTML=head('My worksheets','Open an activity, answer the questions, and submit your work.')+worksheetCards(assigned)}
+else if(page==='submissions'){m.innerHTML=head('My submissions','See what you have submitted and read your teacher feedback.')+`<div class="section">${mine.map(s=>{let w=db.worksheets.find(x=>x.id===s.worksheetId);return `<div class="card" style="margin-bottom:12px"><div class="actions" style="justify-content:space-between"><b>${esc(w?.title||'Worksheet')}</b><span class="pill ${s.status==='Checked'?'green':'orange'}">${s.status}</span></div><p class="muted small">Submitted ${new Date(s.date).toLocaleDateString()}</p>${s.status==='Checked'?`<p><b>Score: ${s.score}%</b></p><div class="feedback">${esc(s.feedback||'Your teacher has checked your work.')}</div>`:'Your teacher will review your work soon.'}</div>`}).join('')||'<div class="card empty">You have not submitted any worksheets yet.</div>'}</div>`}
+else if(page==='progress'){let checked=mine.filter(s=>s.status==='Checked'),avg=checked.length?Math.round(checked.reduce((a,s)=>a+s.score,0)/checked.length):0;m.innerHTML=head('My learning progress','Keep practicing. Every activity helps you grow!')+`<div class="grid">${stat('Activities completed',mine.length,'📚')}${stat('Teacher checked',checked.length,'✓')}${stat('Average score',checked.length?avg+'%':'—','⭐')}${stat('Still to do',assigned.filter(w=>!done.includes(w.id)).length,'✏️')}</div><div class="card section"><h2>My results</h2>${checked.map(s=>`<p>${esc(db.worksheets.find(w=>w.id===s.worksheetId)?.title||'Worksheet')} <b style="float:right">${s.score}%</b></p><div class="progress"><span style="width:${s.score}%"></span></div>`).join('')||'<p class="muted">Your checked results will appear here.</p>'}</div>`}
+}
+function worksheetCards(arr){return `<div class="section grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${arr.map(w=>{let sub=db.submissions.find(s=>s.studentId===current.id&&s.worksheetId===w.id);return `<div class="card"><span class="pill blue">${esc(w.subject)}</span><h3>${esc(w.title)}</h3><p class="muted small">${w.fileName?'Uploaded worksheet':(w.questions?.length||0)+' questions'} · ${esc(w.grade||'All levels')}</p>${sub?`<span class="pill ${sub.status==='Checked'?'green':'orange'}">${sub.status}</span>`:`<span class="pill">Not submitted</span>`}<div style="margin-top:13px"><button ${sub?'disabled':''} onclick="startWorksheet('${w.id}')">${sub?'Submitted':'Open worksheet'}</button></div></div>`}).join('')||'<div class="card empty">No worksheets assigned yet. Check back soon!</div>'}</div>`}
+
+let activePdf=null,notebookPages=[],notebookInk=[],notebookIndex=0,drawMode='pen',drawing=false,lastPoint=null;
+function startWorksheet(id){
+ activeWorksheet=id;let w=db.worksheets.find(x=>x.id===id);
+ if(!w.fileData){toast('This is an older text-only worksheet.');return}
+ document.getElementById('main').innerHTML=head(w.title,`${w.subject} · ${esc(w.grade||'All levels')}`)+
+ `<div class="card"><div class="notice">Write directly on the worksheet using your finger, stylus, or mouse. Your handwriting is saved when you submit.</div>
+ <div class="notebook"><div class="notebook-toolbar">
+ <button class="light" onclick="setDrawMode('pen')">✎ Pen</button><button class="light" onclick="setDrawMode('eraser')">⌫ Eraser</button>
+ <label style="margin:0">Ink <input id="inkColor" type="color" value="#18324b"></label>
+ <label style="margin:0">Size <input id="inkSize" type="range" min="1" max="16" value="3"></label>
+ <button class="secondary" onclick="clearCurrentPage()">Clear page</button></div>
+ <div class="page-nav"><button class="secondary" onclick="changeNotebookPage(-1)">← Previous</button><span id="pageCounter">Loading pages…</span><button class="secondary" onclick="changeNotebookPage(1)">Next →</button></div>
+ <div id="pageStage" class="page-stage"><img id="worksheetPageImage" alt="Worksheet page"><canvas id="inkCanvas"></canvas></div>
+ <div class="page-nav"><button class="secondary" onclick="changeNotebookPage(-1)">← Previous</button><span id="pageCounterBottom"></span><button class="secondary" onclick="changeNotebookPage(1)">Next →</button></div>
+ </div><label>Note to teacher (optional)</label><textarea id="studentNote" rows="2" placeholder="Write a note..."></textarea>
+ <div class="actions" style="margin-top:14px"><button onclick="submitNotebook('${id}')">Submit completed worksheet</button><button class="secondary" onclick="go('worksheets')">Exit without submitting</button></div></div>`;
+ loadNotebookFile(w);
+}
+async function loadNotebookFile(w){
+ notebookPages=[];notebookInk=[];notebookIndex=0;activePdf=null;
+ if(w.fileType==='application/pdf'){
+  if(!window.pdfjsLib){toast('PDF viewer could not load. Check your internet connection and reopen the app.');return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try{activePdf=await pdfjsLib.getDocument(w.fileData).promise;for(let n=1;n<=activePdf.numPages;n++){let pg=await activePdf.getPage(n),vp=pg.getViewport({scale:1.35}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;notebookPages.push(c.toDataURL('image/jpeg',.88))}}
+  catch(e){toast('Could not read this PDF. Try exporting it again as a standard PDF.');return}
+ }else notebookPages=[w.fileData];
+ showNotebookPage();
+}
+function showNotebookPage(){
+ if(!notebookPages.length)return;
+ const img=document.getElementById('worksheetPageImage'),canvas=document.getElementById('inkCanvas'),stage=document.getElementById('pageStage');
+ img.onload=()=>{canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;stage.style.maxWidth=img.naturalWidth+'px';initNotebookDrawing();};
+ img.src=notebookPages[notebookIndex];
+ const label=`Page ${notebookIndex+1} of ${notebookPages.length}`;
+ document.getElementById('pageCounter').textContent=label;document.getElementById('pageCounterBottom').textContent=label;
+ document.querySelectorAll('.page-nav button').forEach((b,i)=>b.disabled=(i%2===0?notebookIndex===0:notebookIndex===notebookPages.length-1));
+ const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(notebookInk[notebookIndex]){const saved=new Image();saved.onload=()=>ctx.drawImage(saved,0,0,canvas.width,canvas.height);saved.src=notebookInk[notebookIndex]}
+}
+function changeNotebookPage(delta){let next=notebookIndex+delta;if(next<0||next>=notebookPages.length)return;
+ const c=document.getElementById('inkCanvas');if(c)notebookInk[notebookIndex]=c.toDataURL('image/png');
+ notebookIndex=next;showNotebookPage()}
+function setDrawMode(mode){drawMode=mode}
+function clearCurrentPage(){const c=document.getElementById('inkCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function canvasPoint(e){const c=e.currentTarget,r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
+function initNotebookDrawing(){
+ const c=document.getElementById('inkCanvas');if(!c)return;
+ c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);lastPoint=canvasPoint(e)};
+ c.onpointermove=e=>{if(!drawing)return;const p=canvasPoint(e),ctx=c.getContext('2d');ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=drawMode==='eraser'?'rgba(0,0,0,1)':document.getElementById('inkColor').value;ctx.lineWidth=Number(document.getElementById('inkSize').value)*(drawMode==='eraser'?5:1);ctx.globalCompositeOperation=drawMode==='eraser'?'destination-out':'source-over';ctx.stroke();ctx.globalCompositeOperation='source-over';lastPoint=p};
+ c.onpointerup=c.onpointercancel=()=>{drawing=false;lastPoint=null};
+}
+document.addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='inkCanvas')initNotebookDrawing()});
+async function submitNotebook(id){
+ const c=document.getElementById('inkCanvas');if(!c||!notebookPages.length){toast('The worksheet is not ready yet.');return}
+ const pages=[];
+ try{
+  // Save each page as a flattened image: original worksheet plus student ink.
+  notebookInk[notebookIndex]=c.toDataURL('image/png');
+  for(let i=0;i<notebookPages.length;i++){
+   const base=new Image();base.src=notebookPages[i];await base.decode();
+   const out=document.createElement('canvas');out.width=base.naturalWidth;out.height=base.naturalHeight;
+   const ctx=out.getContext('2d');ctx.drawImage(base,0,0,out.width,out.height);
+   if(notebookInk[i]){const ink=new Image();ink.src=notebookInk[i];await ink.decode();ctx.drawImage(ink,0,0,out.width,out.height)}
+   pages.push(out.toDataURL('image/jpeg',.82));
+  }
+ }catch(e){toast('Could not prepare your pages. Try a smaller worksheet.');return}
+ const sub={id:crypto.randomUUID(),studentId:current.id,worksheetId:id,answers:[],pages,note:document.getElementById('studentNote').value,date:new Date().toISOString(),status:'Submitted'};
+ db.submissions.push(sub);
+ try{save();go('submissions');toast('Your handwritten worksheet has been submitted!')}
+ catch(e){db.submissions.pop();toast('Browser storage is full. Please use a smaller worksheet file.')}
+}
+if(!db.worksheets.length){/* intentional empty starter state */}
+</script></body></html>
