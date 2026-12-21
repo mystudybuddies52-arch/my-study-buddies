@@ -119,13 +119,27 @@ function buildNav() {
     ['reports','▥','Progress reports']
   ];
 
-  let student = [
+   let student = [
     ['dashboard','▦','My dashboard'],
     ['worksheets','▤','My worksheets'],
     ['submissions','✓','My submissions'],
     ['progress','▥','My progress']
   ];
+
+  let isTeacher = ['teacher', 'admin'].includes(current.role);
+  let items = isTeacher ? teacher : student;
+
+  document.getElementById('nav').innerHTML =
+    '<div class="nav-label">' +
+    (isTeacher ? 'Teacher workspace' : 'Student portal') +
+    '</div>' +
+    items.map(([id,ic,n]) =>
+      `<button class="${page===id?'active':''}" onclick="go('${id}')"><span>${ic}</span>${n}</button>`
+    ).join('') +
+    '<div class="nav-label">ACCOUNT</div>' +
+    '<button onclick="logout()">↪ Log out</button>';
 }
+
 function go(p){page=p;buildNav();render();document.getElementById('sidebar').classList.remove('open')}
 function head(title,sub,btn=''){return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${btn}</div>`}
 function stat(label,n,ico){return `<div class="card stat"><div><div class="muted small">${label}</div><strong>${n}</strong></div><div class="ico">${ico}</div></div>`}
