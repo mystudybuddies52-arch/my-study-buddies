@@ -24,6 +24,16 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #d9e2ed;bord
 .submission-page{width:100%;max-width:760px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
 .hint{font-size:12px;color:var(--muted)}
 </style>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script>
+const SUPABASE_URL = "https://dplbcpufafgahvevewzv.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_JidyF_WHvGCy5gfJJK-13Q_hTSVnzfJ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+</script>
 </head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><button class="mobile-menu secondary" onclick="toggleMenu()">☰</button><img src="logo.png" alt="My Study Buddies Logo" style="width:55px;height:55px;object-fit:contain;"><span>MY STUDY BUDDIES</span></div><div class="top-actions"><span class="small muted" id="userLabel">Learning Center</span><button class="light hidden" id="logoutBtn" onclick="logout()">Log out</button></div></header>
