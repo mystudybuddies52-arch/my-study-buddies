@@ -478,23 +478,94 @@ function initNotebookDrawing(){
 }
 document.addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='inkCanvas')initNotebookDrawing()});
 async function submitNotebook(id){
- const c=document.getElementById('inkCanvas');if(!c||!notebookPages.length){toast('The worksheet is not ready yet.');return}
- const pages=[];
+ const c = document.getElementById('inkCanvas');
+
+ if(!c || !notebookPages.length){
+  toast('The worksheet is not ready yet.');
+  return;
+ }
+
+ const submissionId = crypto.randomUUID();
+ const uploadedPaths = [];
+ const pages = [];
+
  try{
-  // Save each page as a flattened image: original worksheet plus student ink.
-  notebookInk[notebookIndex]=c.toDataURL('image/png');
-  for(let i=0;i<notebookPages.length;i++){
-   const base=new Image();base.src=notebookPages[i];await base.decode();
-   const out=document.createElement('canvas');out.width=base.naturalWidth;out.height=base.naturalHeight;
-   const ctx=out.getContext('2d');ctx.drawImage(base,0,0,out.width,out.height);
-   if(notebookInk[i]){const ink=new Image();ink.src=notebookInk[i];await ink.decode();ctx.drawImage(ink,0,0,out.width,out.height)}
-   pages.push(out.toDataURL('image/jpeg',.82));
+  // Save the current page's handwriting.
+  notebookInk[notebookIndex] = c.toDataURL('image/png');
+
+  // Combine each worksheet page with the student's handwriting.
+  for(let i = 0; i < notebookPages.length; i++){
+   const base = new Image();
+   base.src = notebookPages[i];
+   await base.decode();
+
+   const out = document.createElement('canvas');
+   out.width = base.naturalWidth;
+   out.height = base.naturalHeight;
+
+   const ctx = out.getContext('2d');
+   ctx.drawImage(base, 0, 0, out.width, out.height);
+
+   if(notebookInk[i]){
+    const ink = new Image();
+    ink.src = notebookInk[i];
+    await ink.decode();
+    ctx.drawImage(ink, 0, 0, out.width, out.height);
+   }
+
+   const blob = await new Promise(resolve =>
+    out.toBlob(resolve, 'image/jpeg', 0.82)
+   );
+
+   if(!blob) throw new Error('Could not prepare worksheet page.');
+
+   const filePath =
+    `${current.id}/${submissionId}/page-${i + 1}.jpg`;
+
+   const {error: uploadError} = await supabaseClient
+    .storage
+    .from('submission')
+    .upload(filePath, blob, {
+     contentType: 'image/jpeg',
+     upsert: false
+    });
+
+   if(uploadError) throw uploadError;
+
+   uploadedPaths.push(filePath);
+   pages.push(filePath);
   }
- }catch(e){toast('Could not prepare your pages. Try a smaller worksheet.');return}
- const sub={id:crypto.randomUUID(),studentId:current.id,worksheetId:id,answers:[],pages,note:document.getElementById('studentNote').value,date:new Date().toISOString(),status:'Submitted'};
- db.submissions.push(sub);
- try{save();go('submissions');toast('Your handwritten worksheet has been submitted!')}
- catch(e){db.submissions.pop();toast('Browser storage is full. Please use a smaller worksheet file.')}
+
+  // Save the submission record in Supabase.
+  const {error: insertError} = await supabaseClient
+   .from('Submission')
+   .insert({
+    id: submissionId,
+    student_id: current.id,
+    worksheet_id: id,
+    pages: pages,
+    note: document.getElementById('studentNote').value,
+    status: 'Submitted'
+   });
+
+  if(insertError) throw insertError;
+
+  go('submissions');
+  toast('Your handwritten worksheet has been submitted!');
+
+ }catch(e){
+  console.error('Submission error:', e);
+
+  // Clean up uploaded files if the submission was unsuccessful.
+  if(uploadedPaths.length){
+   await supabaseClient
+    .storage
+    .from('submission')
+    .remove(uploadedPaths);
+  }
+
+  toast(e.message || 'Could not submit your worksheet. Please try again.');
+ }
 }
 if(!db.worksheets.length){/* intentional empty starter state */}
 </script><div id="resetPasswordScreen" class="hidden">
