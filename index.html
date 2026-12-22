@@ -335,8 +335,17 @@ async function saveUploadedWorksheet(){
  }
 }
 function assignWorksheet(id){let w=db.worksheets.find(x=>x.id===id);w.assigned='all';save();toast('Worksheet assigned to all students.');render()}
-function previewWorksheet(id){let w=db.worksheets.find(x=>x.id===id);if(w.fileData){startWorksheet(id);return}alert(`${w.title}\\n${w.subject}\\n\\n`+(w.questions||[]).map((q,i)=>`${i+1}. ${q.text}`).join('\\n'))}
+function previewWorksheet(id){
+ let w=db.worksheets.find(x=>x.id===id);
 
+ if(w.filePath || w.fileData){
+  startWorksheet(id);
+  return;
+ }
+
+ alert(`${w.title}\n${w.subject}\n\n`+
+ (w.questions||[]).map((q,i)=>`${i+1}. ${q.text}`).join('\n'));
+}
 function reviewSubmission(id){
  let s=db.submissions.find(x=>x.id===id),w=db.worksheets.find(x=>x.id===s.worksheetId),student=db.students.find(x=>x.id===s.studentId);
  const pages=(s.pages||[]).map((p,i)=>`<div><b>Page ${i+1}</b><img class="submission-page" src="${p}" alt="Student handwritten worksheet page ${i+1}"></div>`).join('');
