@@ -790,6 +790,8 @@ const { data: studentRecord, error: studentError } = await supabaseClient
   .single();
 
 if (studentError) throw studentError;
+  console.log('STUDENT RECORD:', studentRecord);
+console.log('CURRENT STUDENT ID:', current.id);
   const {error: insertError} = await supabaseClient
    .from('Submission')
    .insert({
