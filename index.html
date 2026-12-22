@@ -117,8 +117,34 @@ async function logout() {
   document.getElementById('userLabel').textContent = 'Learning Center';
   document.getElementById('loginPass').value = '';
 }
-function showApp(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appLayout').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');document.getElementById('userLabel').textContent=current.name;buildNav();render()}
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+async function showApp(){
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('appLayout').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  document.getElementById('userLabel').textContent=current.name;
+
+  if(current.role === 'admin' || current.role === 'teacher'){
+    const {data, error} = await supabaseClient
+      .from('Students')
+      .select('id, full_name, username, grade');
+
+    if(error){
+      console.error('Unable to load students:', error);
+      toast('Unable to load student records.');
+    } else {
+      db.students = data.map(s => ({
+        id: s.id,
+        name: s.full_name,
+        username: s.username || '',
+        grade: s.grade || ''
+      }));
+    }
+  }
+
+  buildNav();
+  render();
+}
+ function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
 function buildNav() {
   let teacher = [
     ['dashboard','▦','Overview'],
