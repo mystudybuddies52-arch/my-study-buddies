@@ -387,14 +387,71 @@ function startWorksheet(id){
  loadNotebookFile(w);
 }
 async function loadNotebookFile(w){
- notebookPages=[];notebookInk=[];notebookIndex=0;activePdf=null;
- if(w.fileType==='application/pdf'){
-  if(!window.pdfjsLib){toast('PDF viewer could not load. Check your internet connection and reopen the app.');return}
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  try{activePdf=await pdfjsLib.getDocument(w.fileData).promise;for(let n=1;n<=activePdf.numPages;n++){let pg=await activePdf.getPage(n),vp=pg.getViewport({scale:1.35}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;notebookPages.push(c.toDataURL('image/jpeg',.88))}}
-  catch(e){toast('Could not read this PDF. Try exporting it again as a standard PDF.');return}
- }else notebookPages=[w.fileData];
- showNotebookPage();
+ notebookPages=[];
+ notebookInk=[];
+ notebookIndex=0;
+ activePdf=null;
+
+ try{
+  let fileData=w.fileData;
+
+  if(w.filePath){
+   const {data,error}=await supabaseClient
+    .storage
+    .from('worksheets')
+    .download(w.filePath);
+
+   if(error) throw error;
+
+   fileData=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(reader.error);
+    reader.readAsDataURL(data);
+   });
+  }
+
+  if(!fileData){
+   toast('Worksheet file could not be found.');
+   return;
+  }
+
+  if(w.fileType==='application/pdf'){
+   if(!window.pdfjsLib){
+    toast('PDF viewer could not load.');
+    return;
+   }
+
+   pdfjsLib.GlobalWorkerOptions.workerSrc=
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+   activePdf=await pdfjsLib.getDocument(fileData).promise;
+
+   for(let n=1;n<=activePdf.numPages;n++){
+    let pg=await activePdf.getPage(n);
+    let vp=pg.getViewport({scale:1.35});
+    let c=document.createElement('canvas');
+
+    c.width=vp.width;
+    c.height=vp.height;
+
+    await pg.render({
+     canvasContext:c.getContext('2d'),
+     viewport:vp
+    }).promise;
+
+    notebookPages.push(c.toDataURL('image/jpeg',.88));
+   }
+  }else{
+   notebookPages=[fileData];
+  }
+
+  showNotebookPage();
+
+ }catch(e){
+  console.error('Worksheet loading error:',e);
+  toast('Could not open worksheet. Please try again.');
+ }
 }
 function showNotebookPage(){
  if(!notebookPages.length)return;
