@@ -804,9 +804,19 @@ if(!db.worksheets.length){/* intentional empty starter state */}
 
 <script>
 supabaseClient.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    document.getElementById('loginScreen').classList.add('hidden');
-    document.getElementById('resetPasswordScreen').classList.remove('hidden');
+  if (
+    event === 'PASSWORD_RECOVERY' ||
+    event === 'SIGNED_IN'
+  ) {
+    const hash = window.location.hash;
+
+    if (
+      event === 'PASSWORD_RECOVERY' ||
+      hash.includes('type=invite')
+    ) {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('resetPasswordScreen').classList.remove('hidden');
+    }
   }
 });
 
