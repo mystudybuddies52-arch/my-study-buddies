@@ -242,7 +242,20 @@ else if(page==='students'){m.innerHTML=head('Student management','Create account
 else if(page==='worksheets'){m.innerHTML=head('Worksheet library','Create online activities and assign them to your students.',`<button onclick="worksheetForm()">＋ Create worksheet</button>`)+`<div id="worksheetForm"></div><div class="section grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${db.worksheets.map(w=>`<div class="card"><span class="pill blue">${esc(w.subject)}</span><h3>${esc(w.title)}</h3><p class="muted small">${w.fileName?'Uploaded worksheet':(w.questions?.length||0)+' questions'} · ${esc(w.grade||'All levels')}</p><p class="small muted">Assigned to: ${w.assigned==='all'?'All students':(db.students.find(s=>s.id===w.assigned)?.name||'Student')}</p><div class="actions"><button class="light" onclick="previewWorksheet('${w.id}')">Preview</button><button class="secondary" onclick="assignWorksheet('${w.id}')">Assign</button></div></div>`).join('')||'<div class="card empty">No worksheets created yet.</div>'}</div>`}
 else if(page==='checking'){let arr=db.submissions.filter(s=>s.status==='Submitted');m.innerHTML=head('Check submissions','Review student answers, assign scores, and leave feedback.')+submissionTable(arr,true)}
 else if(page==='reports'){m.innerHTML=head('Progress reports','Track completion and performance across your learners.')+`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Submitted</th><th>Checked</th><th>Average score</th><th>Progress</th></tr></thead><tbody>${db.students.map(s=>{let a=db.submissions.filter(x=>x.studentId===s.id),c=a.filter(x=>x.status==='Checked'),avg=c.length?Math.round(c.reduce((n,x)=>n+(x.score||0),0)/c.length):0;return `<tr><td><b>${esc(s.name)}</b></td><td>${a.length}</td><td>${c.length}</td><td>${c.length?avg+'%':'—'}</td><td><div class="progress"><span style="width:${avg}%"></span></div></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Add students to start tracking progress.</td></tr>'}</tbody></table></div>`}
+else if(page==='teachers' && current.role==='admin'){
+  m.innerHTML = head(
+    'Manage teachers',
+    'Create and manage teacher accounts.'
+  ) + `
+    <div class="card form-card">
+      <h2>Add a teacher</h2>
+      <p class="muted">Teacher account creation will be available here.</p>
+      <button onclick="teacherForm()">＋ Add teacher</button>
+      <div id="teacherForm"></div>
+    </div>
+  `;
 }
+                        }                         
 function submissionTable(arr,review=false){return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>${arr.map(s=>`<tr><td>${esc(db.students.find(x=>x.id===s.studentId)?.name||'Student')}</td><td>${esc(db.worksheets.find(x=>x.id===s.worksheetId)?.title||'Worksheet')}</td><td>${new Date(s.date).toLocaleDateString()}</td><td><span class="pill ${s.status==='Checked'?'green':'orange'}">${s.status}</span></td><td><button class="light" onclick="reviewSubmission('${s.id}')">${review?'Check':'View'}</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No submissions to display.</td></tr>'}</tbody></table></div>`}
 function studentForm(){document.getElementById('studentForm').innerHTML=`<div class="card form-card section"><h2>New student account</h2><div class="form-row"><div><label>Full name</label><input id="sn"></div><div><label>Grade / Level</label><input id="sg" placeholder="e.g. Grade 3"></div><div><label>Username / Student ID</label><input id="su"></div><div><label>Temporary password / PIN</label><input id="sp"></div></div><div class="actions" style="margin-top:15px"><button onclick="addStudent()">Create account</button><button class="secondary" onclick="document.getElementById('studentForm').innerHTML=''">Cancel</button></div></div>`}
 async function addStudent() {
