@@ -124,21 +124,44 @@ async function showApp(){
   document.getElementById('userLabel').textContent=current.name;
 
   if(current.role === 'admin' || current.role === 'teacher'){
-    const {data, error} = await supabaseClient
+    const {data: students, error: studentError} = await supabaseClient
       .from('Students')
       .select('id, full_name, username, grade');
 
-    if(error){
-      console.error('Unable to load students:', error);
+    if(studentError){
+      console.error('Unable to load students:', studentError);
       toast('Unable to load student records.');
     } else {
-      db.students = data.map(s => ({
+      db.students = students.map(s => ({
         id: s.id,
         name: s.full_name,
         username: s.username || '',
         grade: s.grade || ''
       }));
     }
+  }
+
+  const {data: worksheets, error: worksheetError} = await supabaseClient
+    .from('Worksheets')
+    .select('*')
+    .order('created_at', {ascending: false});
+
+  if(worksheetError){
+    console.error('Unable to load worksheets:', worksheetError);
+    toast('Unable to load worksheets.');
+  } else {
+    db.worksheets = worksheets.map(w => ({
+      id: w.id,
+      title: w.title,
+      subject: w.subject,
+      grade: w.grade || '',
+      assigned: w.is_for_all ? 'all' : w.assigned_to,
+      fileName: w.file_name,
+      fileType: w.file_type,
+      filePath: w.file_path,
+      fileData: null,
+      questions: []
+    }));
   }
 
   buildNav();
