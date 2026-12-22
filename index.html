@@ -113,7 +113,7 @@ async function login() {
     errorBox.textContent = error.message;
   }
 }
- async function forgotPassword() {
+ window.forgotPassword = async function() {
   const email = document.getElementById('loginUser').value.trim();
   const message = document.getElementById('loginError');
 
@@ -132,7 +132,7 @@ async function login() {
   }
 
   message.textContent = 'Password reset email sent. Please check your inbox.';
-}
+};
 async function logout() {
   await supabaseClient.auth.signOut();
 
