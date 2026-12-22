@@ -170,7 +170,40 @@ else if(page==='reports'){m.innerHTML=head('Progress reports','Track completion 
 }
 function submissionTable(arr,review=false){return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>${arr.map(s=>`<tr><td>${esc(db.students.find(x=>x.id===s.studentId)?.name||'Student')}</td><td>${esc(db.worksheets.find(x=>x.id===s.worksheetId)?.title||'Worksheet')}</td><td>${new Date(s.date).toLocaleDateString()}</td><td><span class="pill ${s.status==='Checked'?'green':'orange'}">${s.status}</span></td><td><button class="light" onclick="reviewSubmission('${s.id}')">${review?'Check':'View'}</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No submissions to display.</td></tr>'}</tbody></table></div>`}
 function studentForm(){document.getElementById('studentForm').innerHTML=`<div class="card form-card section"><h2>New student account</h2><div class="form-row"><div><label>Full name</label><input id="sn"></div><div><label>Grade / Level</label><input id="sg" placeholder="e.g. Grade 3"></div><div><label>Username / Student ID</label><input id="su"></div><div><label>Temporary password / PIN</label><input id="sp"></div></div><div class="actions" style="margin-top:15px"><button onclick="addStudent()">Create account</button><button class="secondary" onclick="document.getElementById('studentForm').innerHTML=''">Cancel</button></div></div>`}
-function addStudent(){let name=document.getElementById('sn').value.trim(),username=document.getElementById('su').value.trim(),password=document.getElementById('sp').value.trim();if(!name||!username||!password){toast('Please complete name, username, and password.');return}if(db.students.some(s=>s.username===username)){toast('That username is already in use.');return}db.students.push({id:crypto.randomUUID(),name,grade:document.getElementById('sg').value,username,password});save();render();toast('Student account created.')}
+async function addStudent() {
+  const name = document.getElementById('sn').value.trim();
+  const username = document.getElementById('su').value.trim();
+  const password = document.getElementById('sp').value;
+  const grade = document.getElementById('sg').value.trim();
+
+  if (!name || !username || !password) {
+    toast('Please complete all required fields.');
+    return;
+  }
+
+  if (password.length < 8) {
+    toast('Password must be at least 8 characters.');
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      'create-student',
+      {
+        body: { name, username, password, grade }
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    toast('Student account created successfully!');
+    document.getElementById('studentForm').innerHTML = '';
+
+  } catch (error) {
+    toast(error.message || 'Unable to create student account.');
+  }
+}
 function studentDetails(id){let s=db.students.find(x=>x.id===id);alert(`Student: ${s.name}\\nUsername: ${s.username}\\nTemporary password: ${s.password}\\nGrade: ${s.grade||'—'}\\n\\nShare these login details privately with the student or parent.`)}
 
 function worksheetForm(){
