@@ -452,7 +452,52 @@ async function reviewSubmission(id){
    </div>
   </div>`;
 }
-function saveReview(id){let s=db.submissions.find(x=>x.id===id),score=Number(document.getElementById('score').value);if(!Number.isFinite(score)||score<0||score>100){toast('Enter a score between 0 and 100.');return}s.score=score;s.feedback=document.getElementById('fb').value;s.status='Checked';save();go('checking');toast('Feedback and score saved.')}
+async function saveReview(id){
+ let s = db.submissions.find(x => x.id === id);
+
+ if(!s){
+  toast('Submission not found.');
+  return;
+ }
+
+ const scoreValue = document.getElementById('score').value;
+ const score = Number(scoreValue);
+ const feedback = document.getElementById('fb').value.trim();
+
+ if(scoreValue.trim() === '' || !Number.isFinite(score) || score < 0 || score > 100){
+  toast('Enter a score between 0 and 100.');
+  return;
+ }
+
+ try{
+  const {data, error} = await supabaseClient
+   .from('Submission')
+   .update({
+    score: score,
+    feedback: feedback,
+    status: 'Checked',
+    checked_at: new Date().toISOString()
+   })
+   .eq('id', id)
+   .select()
+   .single();
+
+  if(error) throw error;
+
+  // Update the local display after Supabase confirms success.
+  s.score = data.score;
+  s.feedback = data.feedback;
+  s.status = data.status;
+  s.checkedAt = data.checked_at;
+
+  go('checking');
+  toast('Feedback and score saved successfully!');
+
+ }catch(e){
+  console.error('Grading save error:', e);
+  toast(e.message || 'Unable to save grading information.');
+ }
+}
 function renderStudent(){let m=document.getElementById('main'),mine=db.submissions.filter(s=>s.studentId===current.id),assigned=db.worksheets.filter(w=>w.assigned==='all'||w.assigned===current.id),done=mine.map(s=>s.worksheetId);if(page==='dashboard'){m.innerHTML=`<div class="student-welcome"><p class="muted small">MY STUDY BUDDIES STUDENT PORTAL</p><h2>Hello, ${esc(current.name)}! 👋</h2><p class="muted">Ready to learn something new today?</p></div><div class="grid">${stat('Assigned worksheets',assigned.length,'📄')}${stat('Submitted',mine.length,'📨')}${stat('Checked',mine.filter(s=>s.status==='Checked').length,'✅')}${stat('Average score',mine.filter(s=>s.status==='Checked').length?Math.round(mine.filter(s=>s.status==='Checked').reduce((a,s)=>a+s.score,0)/mine.filter(s=>s.status==='Checked').length)+'%':'—','⭐')}</div><div class="section"><h2>Ready for your next activity?</h2>${worksheetCards(assigned)}</div>`}
 else if(page==='worksheets'){m.innerHTML=head('My worksheets','Open an activity, answer the questions, and submit your work.')+worksheetCards(assigned)}
 else if(page==='submissions'){m.innerHTML=head('My submissions','See what you have submitted and read your teacher feedback.')+`<div class="section">${mine.map(s=>{let w=db.worksheets.find(x=>x.id===s.worksheetId);return `<div class="card" style="margin-bottom:12px"><div class="actions" style="justify-content:space-between"><b>${esc(w?.title||'Worksheet')}</b><span class="pill ${s.status==='Checked'?'green':'orange'}">${s.status}</span></div><p class="muted small">Submitted ${new Date(s.date).toLocaleDateString()}</p>${s.status==='Checked'?`<p><b>Score: ${s.score}%</b></p><div class="feedback">${esc(s.feedback||'Your teacher has checked your work.')}</div>`:'Your teacher will review your work soon.'}</div>`}).join('')||'<div class="card empty">You have not submitted any worksheets yet.</div>'}</div>`}
