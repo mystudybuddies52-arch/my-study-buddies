@@ -368,7 +368,10 @@ function worksheetCards(arr){return `<div class="section grid" style="grid-templ
 let activePdf=null,notebookPages=[],notebookInk=[],notebookIndex=0,drawMode='pen',drawing=false,lastPoint=null;
 function startWorksheet(id){
  activeWorksheet=id;let w=db.worksheets.find(x=>x.id===id);
- if(!w.fileData){toast('This is an older text-only worksheet.');return}
+ if(!w.fileData && !w.filePath){
+ toast('Worksheet file not found.');
+ return;
+}
  document.getElementById('main').innerHTML=head(w.title,`${w.subject} · ${esc(w.grade||'All levels')}`)+
  `<div class="card"><div class="notice">Write directly on the worksheet using your finger, stylus, or mouse. Your handwriting is saved when you submit.</div>
  <div class="notebook"><div class="notebook-toolbar">
