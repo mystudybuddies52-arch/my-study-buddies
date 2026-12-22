@@ -53,13 +53,23 @@ async function login() {
   const p = document.getElementById('loginPass').value;
   const errorBox = document.getElementById('loginError');
 
+  if (!u || !p) {
+    errorBox.textContent = 'Please enter your login details.';
+    return;
+  }
+
   errorBox.textContent = 'Signing in...';
 
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: u,
-      password: p
-    });
+    const email = role === 'student'
+      ? `${u.toLowerCase()}@students.mystudybuddies.invalid`
+      : u;
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password: p
+      });
 
     if (error) throw error;
 
@@ -72,13 +82,12 @@ async function login() {
 
     if (profileError || !profile) {
       await supabaseClient.auth.signOut();
-      throw new Error(profileError?.message || 'Profile row was not returned.');
+      throw new Error(profileError?.message || 'Profile not found.');
     }
 
-    const allowed =
-      role === 'teacher'
-        ? ['admin', 'teacher'].includes(profile.role)
-        : profile.role === 'student';
+    const allowed = role === 'teacher'
+      ? ['admin', 'teacher'].includes(profile.role)
+      : profile.role === 'student';
 
     if (!allowed) {
       await supabaseClient.auth.signOut();
