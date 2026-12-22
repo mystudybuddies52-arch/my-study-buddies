@@ -270,6 +270,53 @@ function submissionTable(arr,review=false){return `<div class="table-wrap"><tabl
     </div>
   `;
 }
+ async function addTeacher(){
+  const name = document.getElementById('teacherName').value.trim();
+  const email = document.getElementById('teacherEmail').value.trim();
+  const errorBox = document.getElementById('teacherForm');
+
+  if(!name || !email){
+    toast('Please complete all fields.');
+    return;
+  }
+
+  if(!current || current.role !== 'admin'){
+    toast('Admin access required.');
+    return;
+  }
+
+  errorBox.innerHTML = '<p class="muted">Creating account...</p>';
+
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const token = sessionData.session?.access_token;
+
+    if(!token){
+      throw new Error('Please sign in again.');
+    }
+
+    const { data, error } =
+      await supabaseClient.functions.invoke('create-teacher', {
+        body: { name, email },
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+    if(error) throw error;
+    if(data?.error) throw new Error(data.error);
+
+    toast('Teacher account created!');
+    errorBox.innerHTML =
+      '<p class="muted">Teacher account created successfully.</p>';
+
+  } catch(error) {
+    console.error('Teacher creation error:', error);
+    toast(error.message || 'Unable to create teacher account.');
+  }
+}
 function studentForm(){document.getElementById('studentForm').innerHTML=`<div class="card form-card section"><h2>New student account</h2><div class="form-row"><div><label>Full name</label><input id="sn"></div><div><label>Grade / Level</label><input id="sg" placeholder="e.g. Grade 3"></div><div><label>Username / Student ID</label><input id="su"></div><div><label>Temporary password / PIN</label><input id="sp"></div></div><div class="actions" style="margin-top:15px"><button onclick="addStudent()">Create account</button><button class="secondary" onclick="document.getElementById('studentForm').innerHTML=''">Cancel</button></div></div>`}
 async function addStudent() {
   const name = document.getElementById('sn').value.trim();
