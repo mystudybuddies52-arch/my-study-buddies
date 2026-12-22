@@ -782,7 +782,14 @@ async function submitNotebook(id){
    pages.push(filePath);
   }
 
-  // Save the submission record in Supabase.
+  // Get the student's assigned teacher.
+const { data: studentRecord, error: studentError } = await supabaseClient
+  .from('Students')
+  .select('teacher_id')
+  .eq('id', current.id)
+  .single();
+
+if (studentError) throw studentError;
   const {error: insertError} = await supabaseClient
    .from('Submission')
    .insert({
