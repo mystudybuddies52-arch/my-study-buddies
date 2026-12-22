@@ -368,16 +368,89 @@ function previewWorksheet(id){
  alert(`${w.title}\n${w.subject}\n\n`+
  (w.questions||[]).map((q,i)=>`${i+1}. ${q.text}`).join('\n'));
 }
-function reviewSubmission(id){
- let s=db.submissions.find(x=>x.id===id),w=db.worksheets.find(x=>x.id===s.worksheetId),student=db.students.find(x=>x.id===s.studentId);
- const pages=(s.pages||[]).map((p,i)=>`<div><b>Page ${i+1}</b><img class="submission-page" src="${p}" alt="Student handwritten worksheet page ${i+1}"></div>`).join('');
- const oldAnswers=(s.answers||[]).length?`<div class="notice">Legacy typed-answer submission</div>`:'';
- document.getElementById('main').innerHTML=head('Review worksheet',`${esc(student?.name||'Student')} · ${esc(w.title)}`)+
- `<div class="card form-card"><h2>Student's handwritten work</h2>${pages||oldAnswers||'<p class="muted">No page images were included in this submission.</p>'}
- ${s.note?`<div class="feedback"><b>Student note:</b> ${esc(s.note)}</div>`:''}
- <label>Score (%)</label><input id="score" type="number" min="0" max="100" value="${s.score??''}" placeholder="Enter score from 0 to 100">
- <label>Teacher feedback / corrections</label><textarea id="fb" rows="4" placeholder="Write feedback, corrections, or next steps...">${esc(s.feedback||'')}</textarea>
- <div class="actions" style="margin-top:15px"><button onclick="saveReview('${id}')">Save and return to student</button><button class="secondary" onclick="go('checking')">Back</button></div></div>`;
+async function reviewSubmission(id){
+ let s = db.submissions.find(x => x.id === id);
+
+ if(!s){
+  toast('Submission not found.');
+  return;
+ }
+
+ let w = db.worksheets.find(x => x.id === s.worksheetId);
+ let student = db.students.find(x => x.id === s.studentId);
+
+ if(!w){
+  toast('Worksheet not found.');
+  return;
+ }
+
+ const pageResults = await Promise.all(
+  (s.pages || []).map(async (p, i) => {
+   // Keep legacy data URLs working.
+   if(p.startsWith('data:')){
+    return {
+     html: `<div><b>Page ${i+1}</b>
+      <img class="submission-page"
+      src="${p}"
+      alt="Student handwritten worksheet page ${i+1}">
+     </div>`
+    };
+   }
+
+   // Generate a temporary URL for the private file.
+   const {data, error} = await supabaseClient
+    .storage
+    .from('submission')
+    .createSignedUrl(p, 3600);
+
+   if(error){
+    console.error('Page loading error:', error);
+    return {
+     html: `<p class="muted">Page ${i+1} could not be loaded.</p>`
+    };
+   }
+
+   return {
+    html: `<div><b>Page ${i+1}</b>
+     <img class="submission-page"
+     src="${data.signedUrl}"
+     alt="Student handwritten worksheet page ${i+1}">
+    </div>`
+   };
+  })
+ );
+
+ const pages = pageResults.map(p => p.html).join('');
+
+ const oldAnswers = (s.answers || []).length
+  ? `<div class="notice">Legacy typed-answer submission</div>`
+  : '';
+
+ document.getElementById('main').innerHTML =
+  head(
+   'Review worksheet',
+   `${esc(student?.name || 'Student')} · ${esc(w.title)}`
+  ) +
+  `<div class="card form-card">
+   <h2>Student's handwritten work</h2>
+   ${pages || oldAnswers || '<p class="muted">No page images were included in this submission.</p>'}
+
+   ${s.note ? `<div class="feedback"><b>Student note:</b> ${esc(s.note)}</div>` : ''}
+
+   <label>Score (%)</label>
+   <input id="score" type="number" min="0" max="100"
+    value="${s.score ?? ''}"
+    placeholder="Enter score from 0 to 100">
+
+   <label>Teacher feedback / corrections</label>
+   <textarea id="fb" rows="4"
+    placeholder="Write feedback, corrections, or next steps...">${esc(s.feedback || '')}</textarea>
+
+   <div class="actions" style="margin-top:15px">
+    <button onclick="saveReview('${id}')">Save and return to student</button>
+    <button class="secondary" onclick="go('checking')">Back</button>
+   </div>
+  </div>`;
 }
 function saveReview(id){let s=db.submissions.find(x=>x.id===id),score=Number(document.getElementById('score').value);if(!Number.isFinite(score)||score<0||score>100){toast('Enter a score between 0 and 100.');return}s.score=score;s.feedback=document.getElementById('fb').value;s.status='Checked';save();go('checking');toast('Feedback and score saved.')}
 function renderStudent(){let m=document.getElementById('main'),mine=db.submissions.filter(s=>s.studentId===current.id),assigned=db.worksheets.filter(w=>w.assigned==='all'||w.assigned===current.id),done=mine.map(s=>s.worksheetId);if(page==='dashboard'){m.innerHTML=`<div class="student-welcome"><p class="muted small">MY STUDY BUDDIES STUDENT PORTAL</p><h2>Hello, ${esc(current.name)}! 👋</h2><p class="muted">Ready to learn something new today?</p></div><div class="grid">${stat('Assigned worksheets',assigned.length,'📄')}${stat('Submitted',mine.length,'📨')}${stat('Checked',mine.filter(s=>s.status==='Checked').length,'✅')}${stat('Average score',mine.filter(s=>s.status==='Checked').length?Math.round(mine.filter(s=>s.status==='Checked').reduce((a,s)=>a+s.score,0)/mine.filter(s=>s.status==='Checked').length)+'%':'—','⭐')}</div><div class="section"><h2>Ready for your next activity?</h2>${worksheetCards(assigned)}</div>`}
