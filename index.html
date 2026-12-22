@@ -773,7 +773,10 @@ async function submitNotebook(id){
      upsert: false
     });
 
-   if(uploadError) throw uploadError;
+  if(uploadError) {
+  console.error('STORAGE UPLOAD ERROR:', uploadError);
+  throw uploadError;
+}
 
    uploadedPaths.push(filePath);
    pages.push(filePath);
@@ -791,7 +794,10 @@ async function submitNotebook(id){
     status: 'Submitted'
    });
 
-  if(insertError) throw insertError;
+  if(insertError) {
+  console.error('DATABASE INSERT ERROR:', insertError);
+  throw insertError;
+}
 
   go('submissions');
   toast('Your handwritten worksheet has been submitted!');
