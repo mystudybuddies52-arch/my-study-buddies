@@ -431,7 +431,7 @@ async function saveUploadedWorksheet(){
 
   if(uploadError) throw uploadError;
 
-  const {error: insertError} = await supabaseClient
+ const {error: insertError} = await supabaseClient
    .from('Worksheets')
    .insert({
     title,
@@ -439,10 +439,11 @@ async function saveUploadedWorksheet(){
     grade,
     assigned_to: assigned === 'all' ? null : assigned,
     is_for_all: assigned === 'all',
-    file_name:file.name,
-    file_type:file.type,
-    file_path:filePath,
-    created_by:current.id
+    file_name: file.name,
+    file_type: file.type,
+    file_path: filePath,
+    created_by: current.id,
+    teacher_id: current.id
    });
 
   if(insertError){
