@@ -72,7 +72,7 @@ async function login() {
 
     if (profileError || !profile) {
       await supabaseClient.auth.signOut();
-      throw new Error('Profile not found. Please contact your administrator.');
+      throw new Error(profileError?.message || 'Profile row was not returned.');
     }
 
     const allowed =
