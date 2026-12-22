@@ -257,6 +257,19 @@ else if(page==='teachers' && current.role==='admin'){
 }
                         }                         
 function submissionTable(arr,review=false){return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Worksheet</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>${arr.map(s=>`<tr><td>${esc(db.students.find(x=>x.id===s.studentId)?.name||'Student')}</td><td>${esc(db.worksheets.find(x=>x.id===s.worksheetId)?.title||'Worksheet')}</td><td>${new Date(s.date).toLocaleDateString()}</td><td><span class="pill ${s.status==='Checked'?'green':'orange'}">${s.status}</span></td><td><button class="light" onclick="reviewSubmission('${s.id}')">${review?'Check':'View'}</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No submissions to display.</td></tr>'}</tbody></table></div>`}
+ function teacherForm(){
+  document.getElementById('teacherForm').innerHTML = `
+    <div class="form-grid">
+      <label>Teacher's full name</label>
+      <input id="teacherName" placeholder="Enter full name">
+
+      <label>Teacher's email address</label>
+      <input id="teacherEmail" type="email" placeholder="Enter email address">
+
+      <button onclick="addTeacher()">Create teacher account</button>
+    </div>
+  `;
+}
 function studentForm(){document.getElementById('studentForm').innerHTML=`<div class="card form-card section"><h2>New student account</h2><div class="form-row"><div><label>Full name</label><input id="sn"></div><div><label>Grade / Level</label><input id="sg" placeholder="e.g. Grade 3"></div><div><label>Username / Student ID</label><input id="su"></div><div><label>Temporary password / PIN</label><input id="sp"></div></div><div class="actions" style="margin-top:15px"><button onclick="addStudent()">Create account</button><button class="secondary" onclick="document.getElementById('studentForm').innerHTML=''">Cancel</button></div></div>`}
 async function addStudent() {
   const name = document.getElementById('sn').value.trim();
