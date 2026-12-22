@@ -795,6 +795,7 @@ if (studentError) throw studentError;
    .insert({
     id: submissionId,
     student_id: current.id,
+    teacher_id: studentRecord.teacher_id,
     worksheet_id: id,
     pages: pages,
     note: document.getElementById('studentNote').value,
