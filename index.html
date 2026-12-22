@@ -163,7 +163,29 @@ async function showApp(){
       questions: []
     }));
   }
+const {data: submissions, error: submissionError} =
+ await supabaseClient
+  .from('Submission')
+  .select('*')
+  .order('submitted_at', {ascending: false});
 
+if(submissionError){
+ console.error('Unable to load submissions:', submissionError);
+ toast('Unable to load submissions.');
+}else{
+ db.submissions = submissions.map(s => ({
+  id: s.id,
+  studentId: s.student_id,
+  worksheetId: s.worksheet_id,
+  pages: s.pages || [],
+  note: s.note || '',
+  date: s.submitted_at,
+  status: s.status,
+  score: s.score,
+  feedback: s.feedback,
+  checkedAt: s.checked_at
+ }));
+}
   buildNav();
   render();
 }
