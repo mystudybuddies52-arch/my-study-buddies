@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Study Buddies Learning Center</title>
+ <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#E0FFFF">
 <style>
 :root{--navy:#18324b;--blue:#3978c6;--sky:#eaf3ff;--yellow:#ffd66b;--ink:#233447;--muted:#718096;--line:#e5ebf2;--bg:#f5f8fc;--green:#23845b;--red:#c34d4d}
 *{box-sizing:border-box}body{margin:0;background:#E0FFFF;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#edf2f7;color:var(--ink)}button.light{background:#fff;color:var(--blue);border:1px solid var(--line)}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
@@ -882,6 +884,15 @@ async function saveNewPassword() {
 
   message.textContent = 'Password updated! You can now sign in.';
   await supabaseClient.auth.signOut();
+}
+</script>
+ <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('PWA service worker registered!'))
+      .catch(error => console.error('PWA registration failed:', error));
+  });
 }
 </script>
 </body>
